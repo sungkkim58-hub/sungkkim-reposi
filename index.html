@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김성겸 모음 — 신앙·건강·교양</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#16203a;--sub:#5b6580;--line:#d9dfee;--accent:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#10142a;--card:#1a2040;--ink:#eef0fa;--sub:#a5acc9;--line:#30385f;--accent:#f87171}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:520px;margin:auto;padding:22px 16px 44px}
+h1{font-size:1.65rem;margin:0 0 4px}.sub{color:var(--sub);font-size:.9rem;margin:0 0 14px}
+input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;background:var(--card);color:var(--ink)}
+h2{font-size:1.02rem;margin:24px 0 8px;color:var(--accent)}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:8px;color:var(--ink);text-decoration:none}
+a.card b{display:block;font-size:1.02rem}a.card span{color:var(--sub);font-size:.87rem}
+.new{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;vertical-align:2px;margin-left:6px}
+footer{margin-top:28px;color:var(--sub);font-size:.85rem;text-align:center}
+</style></head><body><main>
+<h1>김성겸 모음</h1>
+<p class="sub">신앙 · 건강 · 교양 · 시사 — 제목을 누르면 바로 열립니다. 앱 설치와 계정은 필요 없습니다.</p>
+<input id="q" type="search" placeholder="검색: 예) 전립선, 설교, AI" aria-label="검색">
+<div id="list"></div>
+<footer>설계, 개발: 김성겸</footer>
+</main><script>
+const GROUPS=[
+["✨ 오늘 새 페이지 (12월 26일)",[
+["2026 시사·AI 방송 모음","시사 11 · AI 11 · 역사 4 · 다큐 12 · 종말예언 18, 총 56편","https://bangsong-2026.pages.dev",1],
+["AI와 지구의 종말","저명인사 유튜브 40편 + 유명 블로그 12편, 한국어/English","https://ai-earth-end.pages.dev",1],
+["최고의 AI 에이전트","에이전트 17종 · 웹/모바일 웹 구축 9종 · 영상 51편","https://ai-agents-best.pages.dev",1]]],
+["🙏 신앙",[
+["성경 통독과 큐티 2027","하루 말씀과 큐티, 핵심 두단어","https://tongdog2027.pages.dev"],
+["성경인물 프로필","구약·신약 257명, 66권별 목록과 이름 검색","https://bible-people.pages.dev"],
+["전세계 한인 설교","34개 교회 설교 95편","https://global-korean-sermons.pages.dev"],
+["토론토 밀알교회 밀알쇼츠","쇼츠 35편, 제목 검색","https://milal-shorts.pages.dev"],
+["국내·해외 성지순례 가이드","성지순례지 28선","https://pilgrimage-guide.pages.dev"],
+["AI와 기독교","유명인사 분석·미래 전망 영상 40편","https://ai-christianity.pages.dev"]]],
+["💪 건강",[
+["건강 전문가 모음","네 주제 총 340편을 한곳에서","https://health-expert-hub.pages.dev"],
+["60대 남성 건강 관리","전립선·혈압·콜레스테롤·갑상선·간·남성갱년기·위장, 192편","https://prostate-60.pages.dev"],
+["뱃살 빼는 방법","운동·식단·의학·생활습관 48편","https://belly-fat.pages.dev"],
+["허리통증","의학·운동·자세 48편","https://back-pain-60.pages.dev"],
+["손가락 저림","치료·운동·자세 52편","https://finger-numb.pages.dev"]]],
+["📚 교양 · 시사",[
+["인문·과학 교양 및 시사 다큐멘터리","25개 채널 247편","https://humanities-docu.pages.dev"],
+["유튜브 Knowledge Categories","22개 분야 · 44개 채널 · 352편, AI 요약 포함","https://youtube-15-knowledge.pages.dev"],
+["쇼츠 좋아요 톱 20","9개 분야 × 20편 = 180편","https://shorts-top20.pages.dev"],
+["전세계 속보","주요 언론 헤드라인 112건, 영어/한국어 읽기","https://world-spot-news.pages.dev"],
+["만화추천","추천 만화 50선","https://comics-recommend.pages.dev"]]],
+["🛠 도구",[
+["비밀번호 생성기","강한 비밀번호와 PIN, 기기별 메모","https://password-maker-a6z.pages.dev"]]]
+];
+const list=document.getElementById("list"),q=document.getElementById("q");
+function render(){
+ const t=q.value.trim().toLowerCase();list.innerHTML="";
+ for(const [g,items] of GROUPS){
+  const shown=items.filter(([n,d])=>!t||(n+d).toLowerCase().includes(t));
+  if(!shown.length)continue;
+  const h=document.createElement("h2");h.textContent=g;list.appendChild(h);
+  for(const [n,d,u,isNew] of shown){
+   const a=document.createElement("a");a.className="card";a.href=u;
+   a.innerHTML="<b></b><span></span>";
+   a.querySelector("b").textContent=n;
+   if(isNew){const s=document.createElement("span");s.className="new";s.textContent="NEW";a.querySelector("b").appendChild(s);}
+   a.querySelector("span").textContent=d;list.appendChild(a);
+  }
+ }
+ if(!list.children.length)list.innerHTML='<p class="sub">검색 결과가 없습니다.</p>';
+}
+q.addEventListener("input",render);render();
+</script></body></html>
